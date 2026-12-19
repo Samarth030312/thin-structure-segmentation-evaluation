@@ -13,11 +13,11 @@
 | learning rate | 1e-4 … 3e-3 (log) | TPE |
 | weight decay | 1e-6 … 1e-3 (log) | TPE |
 | loss | {ce_dice, tversky, core} | categorical |
-| β (Tversky/CoRe-Tversky) | 0.5 … 0.8 | conditional |
+| $\beta$ (Tversky/CoRe-Tversky) | 0.5 … 0.8 | conditional |
 
 ## 2. Results (top-5 of 12 trials, 8-epoch budget)
 
-| rank | val mIoU | lr | weight_decay | loss | β |
+| rank | val mIoU | lr | weight_decay | loss | $\beta$ |
 |---|---|---|---|---|---|
 | 1 | **0.775** | 2.2e-3 | 6.0e-6 | ce_dice | – |
 | 2 | 0.769 | 6.4e-4 | 3.6e-6 | ce_dice | – |
@@ -39,7 +39,7 @@
    has barely engaged; CoRe's advantage materialises over the full 25-epoch
    schedule (see `loss_function_analysis.md`, where CoRe ≥ CE+Dice). This is a
    **budget-interaction effect**, documented rather than hidden.
-4. **Recall-only Tversky never wins** even after tuning β — consistent with its
+4. **Recall-only Tversky never wins** even after tuning $\beta$ — consistent with its
    topology collapse in the ablation.
 
 ## 4. Recommended configuration

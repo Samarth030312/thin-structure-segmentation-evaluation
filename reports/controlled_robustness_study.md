@@ -15,7 +15,7 @@ training**. `scripts/run_controlled_robustness.py` (5 seeds/condition).
 
 ## 2. Primary result — boundary error ⇒ width-coupling law
 With a 1-px boundary error, IoU rises 0.33→0.95 as width 1→30 while **clDice stays
-1.00**; Gap = clDice−IoU follows `2δ/(w+2δ)` (R²=0.977; `width_coupling_theory.md`).
+1.00**; $\mathrm{Gap} = \mathrm{clDice} - \mathrm{IoU}$ follows $2\delta/(w+2\delta)$ (R²=0.977; `width_coupling_theory.md`).
 The effect is reproduced with *zero* dataset dependence — it is geometric.
 
 ## 3. Robustness across degradation types (the law's scope)

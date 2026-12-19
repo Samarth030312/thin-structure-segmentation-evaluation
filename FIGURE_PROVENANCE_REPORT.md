@@ -16,7 +16,7 @@ data, and any manual constants. Classification: **GREEN** (all values measured),
 | `fig2_rlmd_loss_ablation` | `make_paper_figures.py` | `reports/leaderboard.csv` | none | **GREEN** |
 | `fig3_perf_pareto` | `make_paper_figures.py` | `reports/leaderboard_performance.csv` | none | **GREEN** |
 | `fig4_stats_ci` | `make_paper_figures.py` | leaderboard + bootstrap | none | **GREEN** |
-| `figD_failure_zones` | `make_law_figures.py:fig_D` | `law_fit.json` (δ) for the curve | **zone cutoffs Gap=0.20 and Gap=0.05 are chosen conventions**; label x-positions hand-placed | **YELLOW** |
+| `figD_failure_zones` | `make_law_figures.py:fig_D` | `law_fit.json` (δ) for the curve | **zone cutoffs $\mathrm{Gap}=0.20$ and $\mathrm{Gap}=0.05$ are chosen conventions**; label x-positions hand-placed | **YELLOW** |
 | `fig5_cross_dataset` | `run_cross_dataset.sh` | cross-dataset run (real) | none, but the **experiment is confounded** (disjoint taxonomies, tiny test set) | **YELLOW** |
 
 ## RED items
@@ -30,10 +30,10 @@ emits `measured_mean_width_px`/`measured_mean_gap`; `make_law_figures.py` loads 
 - **Danger:** the FAILURE/WARNING/SAFE boundaries use **manually chosen gap cutoffs**
   (0.20 and 0.05). A reviewer will say "why 0.2? why 0.05? the zones are arbitrary."
 - **Reviewer attack:** *"Your 'failure threshold of 5 px' is an artifact of an
-  arbitrary 0.2 gap cutoff and a single δ=0.67; it is not a property of the data."*
+  arbitrary 0.2 gap cutoff and a single $\delta=0.67$; it is not a property of the data."*
 - **Fix:** state the cutoffs as **conventions** in the caption (they are, in
-  `reports/failure_thresholds.md`), report the threshold as a **function of δ**
-  (`w_fail≈8δ`, `w_safe≈38δ`), and label the figure *illustrative*. Do not present
+  `reports/failure_thresholds.md`), report the threshold as a **function of $\delta$**
+  ($w_{\text{fail}} \approx 8\delta$, $w_{\text{safe}} \approx 38\delta$), and label the figure *illustrative*. Do not present
   "5 px" as a universal constant.
 
 ### `fig5_cross_dataset`

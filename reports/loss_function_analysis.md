@@ -12,7 +12,7 @@
 |---|---|---|---|---|---|---|
 | **CoRe (ours: CE+Dice+clDice)** | **0.945** | 0.999 | 0.965 | **0.999** | **0.986** | **0.995** |
 | CE+Dice (baseline) | 0.938 | 0.999 | 0.961 | 0.998 | 0.986 | 0.994 |
-| Tversky (β=0.7) | 0.787 | 0.512 | **1.000** | 0.219 | 0.055 | 0.209 |
+| Tversky ($\beta = 0.7$) | 0.787 | 0.512 | **1.000** | 0.219 | 0.055 | 0.209 |
 | clDice-only | 0.032 | 0.111 | 0.161 | 0.450 | 0.291 | 0.102 |
 
 ## 2. What each result *means* (scientific reasoning, not opinion)
@@ -24,7 +24,7 @@ squiggles everywhere). *Conclusion:* a topology loss is an **auxiliary** term, n
 a standalone objective — it must be paired with a region/classification loss.
 This directly motivated the CoRe design.
 
-**Tversky (β=0.7) maximises recall but destroys topology and calibration.**
+**Tversky ($\beta = 0.7$) maximises recall but destroys topology and calibration.**
 Evidence: recall 1.000 but PixelAcc 0.512, clDice 0.219, BoundaryIoU 0.055. The
 heavy false-negative penalty makes the model **flood the frame with foreground**;
 recall is trivially perfect, but the predicted "markings" are blobs whose
@@ -97,7 +97,7 @@ and in the predicted direction.
 2. **Never report mIoU alone for thin markings** — pair it with clDice + TolIoU,
    or risk discarding good models (the 2 px result would reject a model that
    actually works).
-3. **Avoid recall-only losses** (high-β Tversky) unless coupled with a
+3. **Avoid recall-only losses** (high-$\beta$ Tversky) unless coupled with a
    precision/connectivity term.
 
 Reproduce: `bash scripts/run_loss_ablation.sh` then `python scripts/run_width_study.py ...`.

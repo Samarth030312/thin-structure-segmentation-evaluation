@@ -59,7 +59,9 @@ where ground-truth marking width is an independent variable. These measure
 
 ### B. CoRe loss (studied, not assumed)
 We study a Connectivity-Recall loss,
-L = w_ce·CE + w_r·Dice + w_t·(1 − soft-clDice),
+
+$$L = w_{\text{ce}} \cdot \mathrm{CE} + w_r \cdot \mathrm{Dice} + w_t \cdot (1 - \text{soft-clDice}),$$
+
 with a soft skeleton on the any-marking probability. The CE term calibrates the
 background; the soft-clDice term encourages connectivity.
 

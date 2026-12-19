@@ -17,11 +17,11 @@ lane lines — with a geometric explanation and a reproducible benchmark.**
 
 mIoU systematically **under-reports thin structures that a model has correctly
 detected**. The disagreement between mIoU and a centerline metric (clDice) follows a
-simple geometric relationship with structure width `w`:
+simple geometric relationship with structure width $w$:
 
-```
-Gap(w) = clDice − mIoU ≈ 2δ / (w + 2δ)      (δ ≈ boundary-localisation error, ~1 px)
-```
+$$\mathrm{Gap}(w) = \mathrm{clDice} - \mathrm{mIoU} \approx \frac{2\delta}{w + 2\delta}$$
+
+where $\delta \approx$ boundary-localisation error, $\sim$ 1 px.
 
 Thin markings (2–8 px) live where mIoU is most misleading; wide structures do not.
 **Takeaway: for thin structures, report clDice / tolerance-IoU alongside mIoU.**
@@ -39,7 +39,7 @@ rule for when mIoU can be trusted.
 error (`scripts/run_controlled_robustness.py`). Fitting candidate forms
 (`scripts/fit_width_law.py`): the inverse-width family fits (power R²=0.989, rational
 0.986, inverse 0.977); linear (0.626), exponential (0.892), logarithmic (0.937) are
-rejected. Fitted δ ≈ 0.67 px.
+rejected. Fitted $\delta \approx 0.67$ px.
 
 **Measured on real datasets** (`scripts/run_width_validation.py`):
 

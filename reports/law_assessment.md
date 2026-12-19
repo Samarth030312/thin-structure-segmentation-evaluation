@@ -4,9 +4,9 @@ Conservative classification of the width-coupling observation, against five
 hypotheses. Evidence first.
 
 ## The candidate statement
-> For a *detected* thin structure of width *w* (px), the disagreement between an
+> For a *detected* thin structure of width $w$ (px), the disagreement between an
 > area-overlap metric (mIoU) and a centerline metric (clDice) is
-> `Gap = clDice − mIoU ≈ 2δ/(w + 2δ) = 1/(1 + w/2δ)`, where δ is the model's
+> $\mathrm{Gap} = \mathrm{clDice} - \mathrm{mIoU} \approx \dfrac{2\delta}{w + 2\delta} = \dfrac{1}{1 + w/2\delta}$, where $\delta$ is the model's
 > per-side boundary-localisation error.
 
 ## Hypothesis tests
@@ -38,11 +38,11 @@ mislocalisation — **not** a universal "law of segmentation metrics." Precisely
    correctly drops and the gap vanishes, width-independent.
 3. **Specific to:** area-overlap vs centerline/tolerance metrics. It does not claim
    anything about, e.g., mIoU vs Dice (both area metrics; they track together).
-4. **δ is model-dependent** (≈0.7–1 px here); the *form* is universal, the *scale*
+4. **$\delta$ is model-dependent** ($\approx$0.7–1 px here); the *form* is universal, the *scale*
    is not.
 
 ## What would falsify it
-A *detected* thin structure (clDice ≥ 0.9) whose mIoU–clDice gap does **not** fall
+A *detected* thin structure ($\mathrm{clDice} \ge 0.9$) whose mIoU–clDice gap does **not** fall
 with width, or a real dataset whose (width, gap) lands far off the curve in the
 boundary-error regime. None was found across 4 datasets and 6 controlled
 degradation types.

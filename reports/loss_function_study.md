@@ -10,8 +10,8 @@
 > `src/uavroadmark/losses/functional.py` and are unit-tested in
 > `tests/test_losses.py`.
 
-Notation: for pixel *i* and class *c*, let \(p_{i,c}\) be the predicted
-probability (softmax of logits) and \(y_{i,c}\in\{0,1\}\) the one-hot ground
+Notation: for pixel *i* and class *c*, let $p_{i,c}$ be the predicted
+probability (softmax of logits) and $y_{i,c}\in\{0,1\}$ the one-hot ground
 truth. All losses operate on **raw logits** — the single most important fix vs.
 the original notebook, which applied `sigmoid` then `BCELoss`, causing
 numerically unstable, vanishing gradients.
@@ -35,7 +35,7 @@ $$\mathcal{L}_{CE} = -\frac{1}{N}\sum_i \sum_c w_c\, y_{i,c}\,\log p_{i,c}$$
 - **Mechanism.** Per-pixel classification loss; smooth, well-conditioned
   gradients; the default optimisation workhorse.
 - **Imbalance effect.** **Poor by itself** — every pixel contributes equally, so
-  the 95 % background swamps the loss. Class weighting \(w_c\) (e.g. inverse
+  the 95 % background swamps the loss. Class weighting $w_c$ (e.g. inverse
   frequency) partially compensates but is brittle (weights must be tuned; large
   weights destabilise training).
 - **Road-marking suitability.** ★★☆☆☆ alone; ★★★★☆ as the *stabilising* half of a
@@ -55,7 +55,7 @@ $$\mathcal{L}_{Dice} = 1 - \frac{1}{|C_{fg}|}\sum_{c\in C_{fg}}
   over **foreground classes only**, directly optimising the headline metric.
 - **Weaknesses.** Gradients are noisy/ill-conditioned when predictions are near
   0 or 1 (the denominator-coupled gradient), and unstable for empty classes
-  (handled by \(\epsilon\) smoothing).
+  (handled by $\epsilon$ smoothing).
 - **Road-marking suitability.** ★★★★☆ — directly targets foreground IoU/Dice.
 
 ## 4. Focal Loss
@@ -63,14 +63,14 @@ $$\mathcal{L}_{Dice} = 1 - \frac{1}{|C_{fg}|}\sum_{c\in C_{fg}}
 $$\mathcal{L}_{Focal} = -\frac{1}{N}\sum_i \sum_c \alpha_c\,
 (1-p_{i,t})^{\gamma}\, y_{i,c}\,\log p_{i,c}, \quad p_{i,t}=p_{i,\text{true}}$$
 
-- **Mechanism.** Multiplies CE by a **modulating factor** \((1-p_t)^\gamma\) that
-  shrinks the loss of well-classified (easy) pixels. With \(\gamma=2\) (Lin et
-  al.), a background pixel predicted at \(p_t=0.99\) has its loss scaled by
-  \(10^{-4}\).
+- **Mechanism.** Multiplies CE by a **modulating factor** $(1-p_t)^\gamma$ that
+  shrinks the loss of well-classified (easy) pixels. With $\gamma=2$ (Lin et
+  al.), a background pixel predicted at $p_t=0.99$ has its loss scaled by
+  $10^{-4}$.
 - **Imbalance effect.** **Strong** in the *hard-example* sense: it reweights by
   difficulty, not by region, so the easy background stops dominating while hard
-  marking edges keep full gradient. \(\alpha\) adds optional class weighting.
-- **Weaknesses.** Two hyper-parameters (\(\gamma,\alpha\)); can over-focus on
+  marking edges keep full gradient. $\alpha$ adds optional class weighting.
+- **Weaknesses.** Two hyper-parameters ($\gamma,\alpha$); can over-focus on
   noisy/mislabeled hard pixels.
 - **Road-marking suitability.** ★★★★☆ — excellent for the thin, hard boundaries
   that define markings.
@@ -79,18 +79,18 @@ $$\mathcal{L}_{Focal} = -\frac{1}{N}\sum_i \sum_c \alpha_c\,
 
 $$\mathcal{L}_{Tv} = 1 - \frac{1}{|C_{fg}|}\sum_{c}
 \frac{TP_c + \epsilon}{TP_c + \alpha\,FP_c + \beta\,FN_c + \epsilon}$$
-with soft \(TP_c=\sum_i p_{i,c}y_{i,c}\), \(FP_c=\sum_i p_{i,c}(1-y_{i,c})\),
-\(FN_c=\sum_i (1-p_{i,c})y_{i,c}\).
+with soft $TP_c=\sum_i p_{i,c}y_{i,c}$, $FP_c=\sum_i p_{i,c}(1-y_{i,c})$,
+$FN_c=\sum_i (1-p_{i,c})y_{i,c}$.
 
-- **Mechanism.** Generalises Dice (recovered at \(\alpha=\beta=0.5\)) by
+- **Mechanism.** Generalises Dice (recovered at $\alpha=\beta=0.5$) by
   **decoupling the penalty on false positives vs. false negatives.**
 - **Imbalance effect.** **Strong + tunable for recall.** Road markings are
-  *under*-detected (thin → easy to miss). Setting \(\beta>\alpha\) (default
+  *under*-detected (thin → easy to miss). Setting $\beta>\alpha$ (default
   0.7/0.3) penalises false negatives more, **pushing recall up** — usually the
-  right bias for safety-relevant lane detection. (Unit-tested: with β>α a missed
+  right bias for safety-relevant lane detection. (Unit-tested: with $\beta > \alpha$ a missed
   marking is penalised more than a spurious one — see
   `test_tversky_beta_gt_alpha_penalizes_false_negatives_more`.)
-- **Weaknesses.** Same near-0/1 gradient issues as Dice; \(\alpha,\beta\) must be
+- **Weaknesses.** Same near-0/1 gradient issues as Dice; $\alpha,\beta$ must be
   chosen (a small sweep is cheap and worthwhile).
 - **Road-marking suitability.** ★★★★★ — the most *task-aware* loss: directly
   trades precision for recall in the direction safety demands.
@@ -106,7 +106,7 @@ $$\mathcal{L}_{Combo} = w_{ce}\,\mathcal{L}_{CE} + w_{dice}\,\mathcal{L}_{Dice}$
   imbalance-robust signal CE lacks. This is the pragmatic default across the
   medical/remote-sensing segmentation literature.
 - **Road-marking suitability.** ★★★★★ — our **default** (`configs/loss/ce_dice.yaml`,
-  \(w_{ce}=w_{dice}=0.5\)).
+  $w_{ce}=w_{dice}=0.5$).
 
 ---
 
@@ -116,12 +116,12 @@ $$\mathcal{L}_{Combo} = w_{ce}\,\mathcal{L}_{CE} + w_{dice}\,\mathcal{L}_{Dice}$
 |---|:--:|:--:|:--:|:--:|:--:|
 | Cross-Entropy | **High** | Low | none | weights (opt.) | — |
 | Dice | Med | **High** | none | — | — |
-| Focal | High | **High** (hard-ex) | indirect (α) | γ, α | — |
-| Tversky | Med | **High** | **direct (β>α)** | α, β | recall-critical runs |
-| **Combo (CE+Dice)** | **High** | **High** | none | w_ce, w_dice | ✅ **default** |
+| Focal | High | **High** (hard-ex) | indirect ($\alpha$) | $\gamma, \alpha$ | — |
+| Tversky | Med | **High** | **direct ($\beta > \alpha$)** | $\alpha, \beta$ | recall-critical runs |
+| **Combo (CE+Dice)** | **High** | **High** | none | $w_{ce}, w_{dice}$ | ✅ **default** |
 
 **Recommendation.** Use **Combo (CE+Dice)** as the default; run **Tversky
-(β=0.7)** when recall on thin markings is the priority (most AV lane-keeping
+($\beta = 0.7$)** when recall on thin markings is the priority (most AV lane-keeping
 cases); benchmark **Focal** as the hard-example alternative. The loss is treated
 as a controlled experimental axis in the final report's ablation — *changing only
 the loss, holding architecture/data/schedule fixed.*

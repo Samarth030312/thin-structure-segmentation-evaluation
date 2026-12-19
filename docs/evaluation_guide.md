@@ -15,17 +15,17 @@ This:
 
 ## 2. Metrics — definitions
 
-All derived from a `C×C` confusion matrix (row = GT, col = pred). With per-class
+All derived from a $C \times C$ confusion matrix (row = GT, col = pred). With per-class
 TP/FP/FN pixel counts:
 
 | Metric | Formula | Meaning |
 |---|---|---|
-| IoU (Jaccard) | TP / (TP+FP+FN) | overlap; the primary segmentation metric |
-| Dice / F1 | 2TP / (2TP+FP+FN) | harmonic overlap; = F1 for binary |
-| Precision | TP / (TP+FP) | of predicted marking pixels, fraction correct |
-| Recall | TP / (TP+FN) | of true marking pixels, fraction found |
-| Pixel Accuracy | ΣTP / Σall | overall correct pixels (imbalance-inflated!) |
-| FWIoU | Σ freqₖ·IoUₖ | frequency-weighted IoU |
+| IoU (Jaccard) | $\frac{\mathrm{TP}}{\mathrm{TP}+\mathrm{FP}+\mathrm{FN}}$ | overlap; the primary segmentation metric |
+| Dice / F1 | $\frac{2\,\mathrm{TP}}{2\,\mathrm{TP}+\mathrm{FP}+\mathrm{FN}}$ | harmonic overlap; = F1 for binary |
+| Precision | $\frac{\mathrm{TP}}{\mathrm{TP}+\mathrm{FP}}$ | of predicted marking pixels, fraction correct |
+| Recall | $\frac{\mathrm{TP}}{\mathrm{TP}+\mathrm{FN}}$ | of true marking pixels, fraction found |
+| Pixel Accuracy | $\frac{\sum \mathrm{TP}}{\sum \text{all}}$ | overall correct pixels (imbalance-inflated!) |
+| FWIoU | $\sum_k \mathrm{freq}_k \cdot \mathrm{IoU}_k$ | frequency-weighted IoU |
 
 **mIoU/mDice/… are means over foreground classes by default**
 (`dataset.foreground_only: true`), because background ≈ 95 % of pixels makes the
@@ -43,7 +43,7 @@ print(render_markdown("reports/leaderboard.csv"))
 
 ## 4. Reading the numbers (a worked diagnosis)
 
-The committed synthetic smoke run shows `PixelAcc≈0.91` but `mIoU≈0.18`. That gap
+The committed synthetic smoke run shows $\mathrm{PixelAcc} \approx 0.91$ but $\mathrm{mIoU} \approx 0.18$. That gap
 is the **signature of class imbalance**: the model predicts background almost
 everywhere, getting 91 % of pixels right while barely overlapping the thin
 markings. This is *exactly* why we report foreground mIoU and why the loss study

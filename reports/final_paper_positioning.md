@@ -19,7 +19,7 @@ data." That is a stronger, more novel contribution.
 > **Title:** *"When mIoU Lies: A Geometric Width-Coupling Law for Thin-Structure
 > Segmentation Metrics."*
 
-Lead the abstract with the **law** (`Gap = 2δ/(w+2δ)`, derived + confirmed), then
+Lead the abstract with the **law** ($\mathrm{Gap} = 2\delta/(w+2\delta)$, derived + confirmed), then
 the controlled and real-data evidence, the failure thresholds (the practical
 payload), and the honest scope. The mis-ranking and CoRe results become secondary.
 

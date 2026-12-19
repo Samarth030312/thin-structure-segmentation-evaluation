@@ -27,7 +27,7 @@ Outputs `panel_NN.png` (per sample) and `error_heatmaps.png` (dataset-level).
 ## Reading a failure map
 
 - **Blue (false negatives)** along thin lines → the model under-segments thin
-  markings; try Tversky (β>α) or higher input resolution.
+  markings; try Tversky ($\beta > \alpha$) or higher input resolution.
 - **Red (false positives)** clustered near shadows/cracks → photometric
   confusion; add brightness/contrast augmentation or shadow-robust training.
 - **Red at frame edges** in the heatmap → lens-distortion / context-starvation at

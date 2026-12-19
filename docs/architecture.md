@@ -39,7 +39,7 @@ gives:
 
 ## 4. Confusion-matrix metrics (dataset-level)
 
-We accumulate one `C×C` confusion matrix over the whole split and derive every
+We accumulate one $C \times C$ confusion matrix over the whole split and derive every
 metric from it, rather than averaging per-image scores. Per-image averaging
 biases results when image content/size varies (a known evaluation pitfall);
 dataset-level micro/macro statistics are what Cityscapes/mmsegmentation report.

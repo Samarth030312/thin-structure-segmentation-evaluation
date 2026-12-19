@@ -51,7 +51,7 @@ conservative, predicting markings only where confident, hence high PixelAcc
 (0.944). MiniUNet has the highest recall (0.326) — it over-predicts foreground,
 catching more markings at the cost of precision. For **safety-critical lane
 keeping, recall usually matters more**, which is the motivation for the Tversky
-(β>α) loss in the loss study.
+($\beta > \alpha$) loss in the loss study.
 
 **Q: What does the failure-map visualisation add?**
 `reports/qualitative/panel_00.png` shows U-Net/MiniUNet recovering the stop line

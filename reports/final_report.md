@@ -15,8 +15,8 @@ Mean Intersection-over-Union (mIoU) is the de-facto metric for road-marking
 semantic segmentation. We show it systematically under-reports *thin* structures
 (road markings, lane lines, narrow roads) that a model has correctly detected, and
 we make this precise with a geometric law: the disagreement between mIoU and the
-centerline metric clDice obeys `Gap(w) = clDice − mIoU ≈ 2δ/(w+2δ)`, where `w` is
-structure width in pixels and `δ` is the model's boundary-localisation error. The
+centerline metric clDice obeys $\mathrm{Gap}(w) = \mathrm{clDice} - \mathrm{mIoU} \approx 2\delta/(w+2\delta)$, where $w$ is
+structure width in pixels and $\delta$ is the model's boundary-localisation error. The
 law is derived from pixel geometry, confirmed in a controlled model-free experiment
 (inverse-width fit, R²=0.98; linear/exponential/log rejected), validated on three
 real datasets (Massachusetts Roads, LoveDA, UAVid), and survives ten adversarial
@@ -40,10 +40,9 @@ teams select and gate models on mIoU.
 thin-structure suite: clDice (centerline Dice), Boundary-IoU, tolerance-IoU, and
 width-stratified IoU (`src/uavroadmark/metrics/`).
 
-**The law.** For a detected structure of width `w` with a per-side boundary error
-`δ`: over-segmentation gives intersection `wL`, union `(w+2δ)L`, so
-`IoU ≈ w/(w+2δ)`; the skeleton is unmoved by uniform boundary error, so `clDice ≈
-1`; hence `Gap = 1 − w/(w+2δ) = 2δ/(w+2δ)` (`reports/first_principles_width_analysis.md`).
+**The law.** For a detected structure of width $w$ with a per-side boundary error
+$\delta$: over-segmentation gives intersection $wL$, union $(w+2\delta)L$, so
+$\mathrm{IoU} \approx w/(w+2\delta)$; the skeleton is unmoved by uniform boundary error, so $\mathrm{clDice} \approx 1$; hence $\mathrm{Gap} = 1 - w/(w+2\delta) = 2\delta/(w+2\delta)$ (`reports/first_principles_width_analysis.md`).
 
 **Controlled experiment.** A model-free width sweep (1–30 px) with a fixed
 boundary error reproduces the curve (`scripts/run_controlled_robustness.py`,
@@ -69,7 +68,7 @@ against the curve (`scripts/run_width_validation.py`).
 
 ## 4. Honest negatives and limitations
 
-- **CoRe loss:** no reliable multi-seed gain (Δ ≈ −0.001); reported as a null
+- **CoRe loss:** no reliable multi-seed gain ($\Delta \approx -0.001$); reported as a null
   result.
 - **UAVid:** no effect (roads are 12–35 px wide) — bounds the law rather than
   contradicting it.
