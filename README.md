@@ -102,6 +102,17 @@ checkpoints**; ingestion scripts fetch from public sources. See `DATA_LICENSES.m
 `paper_package/final_ieee_paper.pdf` — *"When mIoU Lies: Topology-Aware Evaluation of
 Thin Road-Marking Segmentation."*
 
+## Who it's for
+
+- **Perception engineers** who select or gate semantic-segmentation models on metrics, and
+  need to know when mean-IoU can be trusted for thin classes (lane lines, road markings) and
+  what to report alongside it.
+- **Researchers** in lane and road-marking segmentation comparing mIoU, clDice, Boundary-IoU
+  and tolerance-IoU, who want a reproducible, width-based account of where the metrics disagree.
+
+Everything here is a measurement study: the numbers trace back to the scripts that produced
+them, and the one method that did not beat its baseline (CoRe) is reported as a null result.
+
 ## License
 
 MIT (`LICENSE`). Datasets: `DATA_LICENSES.md`.
